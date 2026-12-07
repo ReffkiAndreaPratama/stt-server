@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131313">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>STT · Catatan Suara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wordmark"><span class="led" id="led"></span>SUARA<span class="dim">/TEKS</span></div>
+    <span class="model" id="modelText">memuat…</span>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="rec-row">
+        <button class="rec" id="recBtn" aria-label="Rekam">
+          <span class="rec-dot"></span>
+        </button>
+        <div class="rec-info">
+          <div class="rec-title" id="recTitle">Tekan untuk merekam</div>
+          <div class="rec-sub" id="recSub">atau unggah file audio di bawah</div>
+        </div>
+        <span class="rec-time" id="recTime">0:00</span>
+      </div>
+      <div class="row">
+        <input type="file" id="fileInput" accept="audio/*,video/*" hidden>
+        <button class="btn btn-ghost" id="pickBtn">Pilih file audio…</button>
+        <button class="btn" id="transcribeBtn" disabled>Transkripsi</button>
+      </div>
+      <div class="preview" id="preview" hidden>
+        <audio id="audioPlayer" controls></audio>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="list-label">Hasil</span>
+        <button class="mini" id="clearBtn" title="Hapus riwayat">🗑</button>
+      </div>
+      <div class="results" id="results"><p class="empty">Belum ada hasil.</p></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

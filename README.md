@@ -1,16 +1,17 @@
-# STT Server (Suara → Teks)
+# STT Server (Speech to Text)
 
-Layanan pengenal suara lokal yang bisa dipakai semua project rumah: terima audio
-dari HP/ESP32/script apa pun, balas dengan teks. Plus halaman "Catatan Suara"
-(rekam dari mikrofon HP atau unggah file, lihat hasilnya).
+Local speech recognition service for every home project: send audio from a
+phone, an ESP32 or any script, get text back. Includes a "Voice Notes" page
+(record from the phone microphone or upload a file and see the result).
 
 ```
-HP/ESP32/script ──audio──► stt_server.py ──ffmpeg──► 16k mono WAV ──► whisper.cpp ──► teks
+phone/ESP32/script --audio--> stt_server.py --ffmpeg--> 16 kHz mono WAV --whisper.cpp--> text
 ```
 
-## Jalankan
+## Run
 
-Butuh: **ffmpeg**, **whisper.cpp** (`whisper-cli`) + model ggml (lihat README `subtitle-gen`).
+Requires: **ffmpeg**, **whisper.cpp** (`whisper-cli`) + a ggml model (see the
+`subtitle-gen` README).
 
 ```powershell
 $env:WHISPER_BIN = "D:\...\whisper-cli.exe"
@@ -18,36 +19,32 @@ $env:WHISPER_MODEL = "D:\...\ggml-base.bin"
 python stt_server.py
 ```
 
-Buka `http://IP-PC:8754/` dari HP.
+Open `http://PC-IP:8754/` from your phone.
 
-Variabel lain: `FFMPEG` (path ffmpeg), `PORT` (default 8754), `LANG_CODE` (default `id`).
+Other variables: `FFMPEG` (ffmpeg path), `PORT` (default 8754), `LANG_CODE` (default `id`).
 
 ## API
 
-| Endpoint | Method | Body | Hasil |
+| Endpoint | Method | Body | Result |
 | --- | --- | --- | --- |
-| `/api/transcribe` | POST | audio biner (WAV/MP3/OGG/WebM/M4A) | `{"ok":true,"text":"…","lang":"id"}` |
-| `/api/info` | GET | - | status whisper/ffmpeg/model |
+| `/api/transcribe` | POST | binary audio (WAV/MP3/OGG/WebM/M4A) | `{"ok":true,"text":"...","lang":"id"}` |
+| `/api/info` | GET | - | whisper/ffmpeg/model status |
 
-Contoh dari PowerShell:
+Example:
 
 ```powershell
 Invoke-RestMethod http://192.168.1.36:8754/api/transcribe -Method Post -InFile rekaman.wav -ContentType audio/wav
 ```
 
-## Sudah diuji
+## Test
 
-Dengan whisper.cpp + model `ggml-base` terpasang di mesin pengembangan:
+```powershell
+.\Test-SttServer.ps1
+```
 
-- WAV suara sintetis Indonesia ditranskripsi: "Inikin Takadaban Suara Yang Dikareem Dari Telepon K-computer"
-- OGG (dikonversi server lewat ffmpeg) juga ditranskripsi - jalur konversi bekerja.
+The self test starts the server on a free port and checks the static page, the
+API and the error handling - no whisper model needed.
 
-Kualitas teks masih kasar - **model base kurang akurat untuk Bahasa Indonesia**;
-gunakan model `small` atau lebih besar untuk hasil layak pakai.
+## License
 
-## Batasan
-
-- Satu request diproses per waktu di tiap runspace? Server memakai threading, tapi whisper
-  sendiri berjalan satu per satu per file - audio panjang bisa lama.
-- Maks 100 MB per unggahan.
-- UI rekam dari mikrofon belum diuji langsung (butuh suara manusia).
+[MIT](LICENSE) © Reffki Andrea Pratama
